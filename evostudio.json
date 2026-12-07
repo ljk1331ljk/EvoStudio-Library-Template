@@ -1,0 +1,18 @@
+{
+  "evostudioLibrary": 1,
+  "name": "My EvoStudio library",
+  "about": "Missions and robots for EvoStudio.",
+  "author": "",
+  "items": [
+    {
+      "path": "missions/example.mission.json",
+      "kind": "mission",
+      "name": "Example: push to red",
+      "about": "Push the red block onto the red square, then drive back to the start square. Replace this with your own missions.",
+      "level": "Easy",
+      "mat": "tribalstudioz-basic",
+      "version": "786336c7103d117bcc7fda080024ff6a851bc7bb",
+      "size": 6141
+    }
+  ]
+}
