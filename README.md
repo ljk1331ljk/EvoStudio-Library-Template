@@ -33,7 +33,7 @@ EvoStudio finds files by their name, in any folder:
 | `*.mission.json` | A mat, props, the robot's start and objectives | Mission Builder › Export… |
 | `*.playfield.json` | A mat and props, without objectives | Simulator › Playfield… › Export playfield… |
 | `*.robot.json` | A robot: model, drive, ports and sensors | Robot setup › Export robot… |
-| `*.map.json` | A mat of your own: `{ "evostudioMap": 1, "name", "w", "h", "image" }` with the size in cm and the picture as a JPEG or PNG data URL | |
+| `*.map.json` | A mat: `{ "evostudioMap": 1, "id", "name", "about", "w", "h", "image", "start", "boxes" }`, see below | |
 
 Every file may have an `info` object, which EvoStudio shows in the Library and when choosing a mission:
 
@@ -47,6 +47,15 @@ it is offered only for that hardware.
 
 A mission or playfield is for one of EvoStudio's mats (`"mat": "tribalstudioz-basic"`, `"wro2026-junior"`, …), or
 carries its own map in `"map"`.
+
+### Maps
+
+`w` and `h` are the mat's size in cm. `image` is the picture's file name beside the map file (`"my-mat.jpg"`,
+JPEG, PNG or WebP, about 1 pixel per mm), or the picture itself as a data URL. `id` (lowercase letters, digits and
+`-`) is how missions and playfields name the map in `"mat"`. `start` is where the robot starts,
+`{ "x", "y", "heading" }` in cm from the bottom-left corner, heading 0 facing up the mat. `boxes` are solid walls,
+`[{ "x", "y", "w", "h", "height" }]` in cm. The maps in
+[EvoStudio-Library](https://github.com/ljk1331ljk/EvoStudio-Library/tree/main/maps) are examples.
 
 ### evostudio.json
 
