@@ -38,10 +38,11 @@ EvoStudio finds files by their name, in any folder:
 Every file may have an `info` object, which EvoStudio shows in the Library and when choosing a mission:
 
 ```json
-"info": { "name": "Push to red", "level": "Easy", "about": "What the robot has to do", "author": "Your name" }
+"info": { "name": "Push to red", "level": "Easy", "group": "Basic", "about": "What the robot has to do", "author": "Your name" }
 ```
 
-`level` is `Easy`, `Medium` or `Hard`. A robot's `info` can also say which hardware it is for (`"hw": "spike"`,
+`level` is `Easy`, `Medium` or `Hard`. `group` is the header the item is listed under when someone chooses it in the
+simulator: for missions, for example `Basic`, `Intermediate` or `Advanced`; any words up to 40 characters work. A robot's `info` can also say which hardware it is for (`"hw": "spike"`,
 `"ev3"` or `"evo"`) and the robot type its ports were set up for (`"target"`, such as `"spike"` or `"ev3-pb"`), so
 it is offered only for that hardware.
 
@@ -54,7 +55,8 @@ carries its own map in `"map"`.
 JPEG, PNG or WebP, about 1 pixel per mm), or the picture itself as a data URL. `id` (lowercase letters, digits and
 `-`) is how missions and playfields name the map in `"mat"`. `start` is where the robot starts,
 `{ "x", "y", "heading" }` in cm from the bottom-left corner, heading 0 facing up the mat. `boxes` are solid walls,
-`[{ "x", "y", "w", "h", "height" }]` in cm. The maps in
+`[{ "x", "y", "w", "h", "height" }]` in cm. `group` is the header the map is listed under when choosing a map in the
+simulator, such as `"WRO"`, `"FLL"` or `"Practice"`. The maps in
 [EvoStudio-Library](https://github.com/ljk1331ljk/EvoStudio-Library/tree/main/maps) are examples.
 
 ### evostudio.json
@@ -62,5 +64,13 @@ JPEG, PNG or WebP, about 1 pixel per mm), or the picture itself as a data URL. `
 The list of everything in the library, so EvoStudio does not have to search the repo (GitHub allows only 60 searches
 an hour from one network). The workflow in `.github/workflows` rebuilds it on every push; you can also run
 `node scripts/build-index.mjs` yourself. Without it EvoStudio still finds the files, by searching the repo.
+
+To put the headers (`group`) in your own order, add a `groups` list at the top of `evostudio.json`; the script keeps it:
+
+```json
+"groups": ["Practice", "WRO", "FLL", "Basic", "Intermediate", "Advanced"]
+```
+
+Headers that are not in the list come after the listed ones.
 
 Library files are data only. EvoStudio checks each file before storing it and never runs anything from a library.
