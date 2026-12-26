@@ -33,7 +33,7 @@ EvoStudio finds files by their name, in any folder:
 | `*.mission.json` | A mat, props, the robot's start and objectives | Mission Builder › Export… |
 | `*.playfield.json` | A mat and props, without objectives | Simulator › Playfield… › Export playfield… |
 | `*.robot.json` | A robot: model, drive, ports and sensors | Robot setup › Export robot… |
-| `*.map.json` | A mat: `{ "evostudioMap": 1, "id", "name", "about", "w", "h", "image", "start", "boxes" }`, see below | |
+| `*.map.json` | A mat: `{ "evostudioMap": 1, "id", "name", "about", "w", "h", "image", "start", "boxes", "ramps" }`, see below | |
 
 Every file may have an `info` object, which EvoStudio shows in the Library and when choosing a mission:
 
@@ -55,7 +55,10 @@ carries its own map in `"map"`.
 JPEG, PNG or WebP, about 1 pixel per mm), or the picture itself as a data URL. `id` (lowercase letters, digits and
 `-`) is how missions and playfields name the map in `"mat"`. `start` is where the robot starts,
 `{ "x", "y", "heading" }` in cm from the bottom-left corner, heading 0 facing up the mat. `boxes` are solid walls,
-`[{ "x", "y", "w", "h", "height" }]` in cm. `group` is the header the map is listed under when choosing a map in the
+`[{ "x", "y", "w", "h", "height" }]` in cm. `ramps` (optional) are sloping ground, `[{ "x", "y", "w", "h", "height", "from" }]`
+in cm: the footprint, the height of the top end, and the side where it starts level with the mat (`"left"`, `"right"`,
+`"bottom"` or `"top"`), so it rises towards the opposite side (add `"run"` for a slope shorter than the ramp, the rest being
+flat on top). The top end is a vertical face. Robots drive up a ramp and balls roll down it. `group` is the header the map is listed under when choosing a map in the
 simulator, such as `"WRO"`, `"FLL"` or `"Practice"`. The maps in
 [EvoStudio-Library](https://github.com/ljk1331ljk/EvoStudio-Library/tree/main/maps) are examples.
 
